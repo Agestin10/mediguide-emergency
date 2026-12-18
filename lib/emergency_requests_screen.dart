@@ -13,7 +13,8 @@ class EmergencyRequestsScreen extends StatefulWidget {
 
 class _EmergencyRequestsScreenState extends State<EmergencyRequestsScreen> {
   Future<List<dynamic>> getEmergencyRequests() async {
-    const String apiUrl = "http://10.0.2.2:8000/emergencies";
+    const String apiUrl =
+        "https://mediguide-backend-i55d.onrender.com/emergencies";
 
     final response = await http.get(Uri.parse(apiUrl));
 

@@ -42,7 +42,7 @@ class AppStartupScreen extends StatefulWidget {
 }
 
 class _AppStartupScreenState extends State<AppStartupScreen> {
-  static const String baseUrl = 'http://10.0.2.2:8000';
+  static const String baseUrl = 'https://mediguide-backend-i55d.onrender.com';
 
   @override
   void initState() {
@@ -672,7 +672,8 @@ class _EmergencyRequestScreenState extends State<EmergencyRequestScreen> {
   }
 
   Future<void> registerEmergency() async {
-    const String apiUrl = "http://10.0.2.2:8000/emergency";
+    const String apiUrl =
+        "https://mediguide-backend-i55d.onrender.com/emergency";
 
     try {
       final response = await http.post(
@@ -725,7 +726,7 @@ class _EmergencyRequestScreenState extends State<EmergencyRequestScreen> {
   Future<void> findAvailableAmbulance(int requestId) async {
     try {
       final response = await http.get(
-        Uri.parse('http://10.0.2.2:8000/ambulances'),
+        Uri.parse('https://mediguide-backend-i55d.onrender.com/ambulances'),
       );
 
       debugPrint("Ambulance API Status: ${response.statusCode}");
@@ -789,7 +790,8 @@ class _EmergencyRequestScreenState extends State<EmergencyRequestScreen> {
   }
 
   Future<List<dynamic>> getEmergencyRequests() async {
-    const String apiUrl = "http://10.0.2.2:8000/emergencies";
+    const String apiUrl =
+        "https://mediguide-backend-i55d.onrender.com/emergencies";
 
     try {
       final response = await http.get(Uri.parse(apiUrl));
@@ -1240,7 +1242,7 @@ class _AmbulanceAssessmentScreenState extends State<AmbulanceAssessmentScreen> {
   }
 
   Future<bool> saveAssessment() async {
-    const String baseUrl = "http://10.0.2.2:8000";
+    const String baseUrl = "https://mediguide-backend-i55d.onrender.com";
 
     try {
       debugPrint("========== ASSESSMENT DATA ==========");
@@ -1693,7 +1695,7 @@ class _HospitalResultsScreenState extends State<HospitalResultsScreen> {
 
   Future<Map<String, dynamic>> fetchMatchedHospitals() async {
     final url = Uri.parse(
-      'http://10.0.2.2:8000/match-hospitals/${widget.requestId}',
+      'https://mediguide-backend-i55d.onrender.com/match-hospitals/${widget.requestId}',
     );
     final response = await http.get(url).timeout(const Duration(seconds: 20));
 
@@ -1734,7 +1736,7 @@ class _HospitalResultsScreenState extends State<HospitalResultsScreen> {
     try {
       final response = await http.put(
         Uri.parse(
-          'http://10.0.2.2:8000/emergencies/${widget.requestId}/select-hospital',
+          'https://mediguide-backend-i55d.onrender.com/emergencies/${widget.requestId}/select-hospital',
         ),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'hospital_id': hospitalId}),
@@ -2310,7 +2312,7 @@ class _AmbulanceJourneyScreenState extends State<AmbulanceJourneyScreen> {
     try {
       final response = await http.put(
         Uri.parse(
-          'http://10.0.2.2:8000/emergencies/${widget.requestId}/journey-status',
+          'https://mediguide-backend-i55d.onrender.com/emergencies/${widget.requestId}/journey-status',
         ),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'status': nextStatus}),
@@ -2360,7 +2362,7 @@ class _AmbulanceJourneyScreenState extends State<AmbulanceJourneyScreen> {
     try {
       final response = await http.get(
         Uri.parse(
-          'http://10.0.2.2:8000/emergencies/${widget.requestId}/journey-status',
+          'https://mediguide-backend-i55d.onrender.com/emergencies/${widget.requestId}/journey-status',
         ),
       );
 
@@ -2550,7 +2552,7 @@ class _HospitalRouteScreenState extends State<HospitalRouteScreen> {
 
   Future<Map<String, dynamic>> fetchRoute() async {
     final uri = Uri.parse(
-      'http://10.0.2.2:8000/route/${widget.requestId}/${widget.hospitalId}',
+      'https://mediguide-backend-i55d.onrender.com/route/${widget.requestId}/${widget.hospitalId}',
     );
     final response = await http.get(uri).timeout(const Duration(seconds: 25));
 
